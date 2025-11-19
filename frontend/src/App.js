@@ -1,51 +1,44 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import React from "react";
+import "./App.css";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Sidebar from "./components/layout/Sidebar";
+import TopNav from "./components/layout/TopNav";
+import Dashboard from "./pages/Dashboard";
+import Timesheet from "./pages/Timesheet";
+import Approvals from "./pages/Approvals";
+import Projects from "./pages/Projects";
+import ProjectDetail from "./pages/ProjectDetail";
+import Clients from "./pages/Clients";
+import Contacts from "./pages/Contacts";
+import Employees from "./pages/Employees";
+import Reports from "./pages/Reports";
+import Roles from "./pages/admin/Roles";
+import Users from "./pages/admin/Users";
+import Lookups from "./pages/admin/Lookups";
 
 function App() {
   return (
-    <div className="App">
+    <div className="App bg-[#F8F9FB] min-h-screen">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <Sidebar />
+        <TopNav />
+        <main className="ml-16 mt-16">
+          <Routes>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/timesheet" element={<Timesheet />} />
+            <Route path="/approvals" element={<Approvals />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:id" element={<ProjectDetail />} />
+            <Route path="/clients" element={<Clients />} />
+            <Route path="/contacts" element={<Contacts />} />
+            <Route path="/employees" element={<Employees />} />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="/admin/roles" element={<Roles />} />
+            <Route path="/admin/users" element={<Users />} />
+            <Route path="/admin/lookups" element={<Lookups />} />
+          </Routes>
+        </main>
       </BrowserRouter>
     </div>
   );
